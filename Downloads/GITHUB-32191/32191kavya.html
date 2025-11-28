@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Live Student Search</title>
+  <style>
+    body { font-family: Arial; padding: 20px; }
+    input { width: 300px; padding: 8px; margin-bottom: 15px; }
+    .student { padding: 8px; border-bottom: 1px solid #ddd; }
+  </style>
+</head>
+<body>
+
+<h2>Live Search Filter – Student List</h2>
+
+<input type="text" id="search" placeholder="Search by name or roll number..." onkeyup="filterStudents()">
+
+<div id="list">
+  <div class="student">101 - Ravi Kumar</div>
+  <div class="student">102 - Lakshmi Priya</div>
+  <div class="student">103 - Arjun Reddy</div>
+  <div class="student">104 - Sandhya Devi</div>
+  <div class="student">105 - Mahesh Babu</div>
+  <div class="student">106 - Priya Sharma</div>
+</div>
+
+<script>
+  function filterStudents() {
+    let text = document.getElementById("search").value.toLowerCase();
+    let students = document.getElementsByClassName("student");
+
+    for (let s of students) {
+      s.style.display = s.innerText.toLowerCase().includes(text) ? "" : "none";
+    }
+  }
+</script>
+
+</body>
+</html>
